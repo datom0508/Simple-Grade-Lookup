@@ -10,19 +10,19 @@ const Top10GroupA = () => {
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    const fetchTop10 = async () => {
+      try {
+        const response = await examScoreService.getTop10GroupA()
+        setData(response)
+      } catch (err: any) {
+        setError(err.response?.data?.message || 'Có lỗi xảy ra khi tải dữ liệu.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
     fetchTop10()
   }, [])
-
-  const fetchTop10 = async () => {
-    try {
-      const response = await examScoreService.getTop10GroupA()
-      setData(response)
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Có lỗi xảy ra khi tải dữ liệu.')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   return (
     <div className={styles.container}>

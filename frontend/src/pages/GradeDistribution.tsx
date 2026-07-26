@@ -24,28 +24,28 @@ const GradeDistribution = () => {
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    const fetchDistribution = async (subject: string) => {
+      setLoading(true)
+      setError(null)
+      try {
+        const response = await examScoreService.getScoreDistribution(subject)
+
+        const chartData = [
+          { name: '>= 8', count: response.level1 || 0 },
+          { name: '6 - 7.9', count: response.level2 || 0 },
+          { name: '4 - 5.9', count: response.level3 || 0 },
+          { name: '< 4', count: response.level4 || 0 },
+        ]
+        setData(chartData)
+      } catch (err: any) {
+        setError(err.response?.data?.message || 'Có lỗi xảy ra khi tải dữ liệu.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
     fetchDistribution(selectedSubject)
   }, [selectedSubject])
-
-  const fetchDistribution = async (subject: string) => {
-    setLoading(true)
-    setError(null)
-    try {
-      const response = await examScoreService.getScoreDistribution(subject)
-
-      const chartData = [
-        { name: '>= 8', count: response.level1 || 0 },
-        { name: '6 - 7.9', count: response.level2 || 0 },
-        { name: '4 - 5.9', count: response.level3 || 0 },
-        { name: '< 4', count: response.level4 || 0 },
-      ]
-      setData(chartData)
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Có lỗi xảy ra khi tải dữ liệu.')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   return (
     <div className={styles.container}>

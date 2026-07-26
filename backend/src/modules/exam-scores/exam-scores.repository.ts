@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '../../prisma/prisma.service'
 import { ExamScore } from '@prisma/client'
+import { time } from 'console'
 
 @Injectable()
 export class ExamScoresRepository {
@@ -33,7 +34,9 @@ export class ExamScoresRepository {
       this.prisma.examScore.count({
         where: { [subject]: { lt: 4 } }
       })
-    ])
+    ], {
+      timeout: 20000
+    })
 
     return {
       'level1': tu8TroLen,
@@ -53,22 +56,12 @@ export class ExamScoresRepository {
   }
 
   async getTop10GroupA(): Promise<ExamScore[]> {
-    const allGroupAStudents = await this.prisma.examScore.findMany({
-      where: {
-        toan: { not: null },
-        vat_li: { not: null },
-        hoa_hoc: { not: null },
-      },
-    })
-
-    const top10 = allGroupAStudents
-      .sort((a, b) => {
-        const totalA = (b.toan!) + (b.vat_li!) + (b.hoa_hoc!)
-        const totalB = (a.toan!) + (a.vat_li!) + (a.hoa_hoc!)
-        return totalA - totalB
-      })
-      .slice(0, 10)
-
-    return top10
+    return this.prisma.$queryRaw`
+      SELECT *
+      FROM "ExamScore"
+      WHERE toan IS NOT NULL AND vat_li IS NOT NULL AND hoa_hoc IS NOT NULL
+      ORDER BY (toan + vat_li + hoa_hoc) DESC
+      LIMIT 10
+    `
   }
 }
