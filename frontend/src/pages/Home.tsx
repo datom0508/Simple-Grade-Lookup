@@ -9,10 +9,10 @@ const Home = () => {
   // const [searchedSbd, setSearchedSbd] = useState('')
   const [hasSearched, setHasSearched] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [scoreData, setScoreData] = useState(null)
+  const [error, setError] = useState<string | null>(null)
+  const [scoreData, setScoreData] = useState<any>(null)
 
-  const handleSearch = async (e) => {
+  const handleSearch = async (e: any) => {
     e.preventDefault()
     if (sbd.trim()) {
       setHasSearched(true)

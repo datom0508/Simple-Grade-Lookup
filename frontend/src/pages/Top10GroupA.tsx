@@ -5,9 +5,9 @@ import styles from '../style/Top10GroupA.module.css'
 import { examScoreService } from '../services/examScoreService'
 
 const Top10GroupA = () => {
-  const [data, setData] = useState([])
+  const [data, setData] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchTop10 = async () => {

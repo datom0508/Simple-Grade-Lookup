@@ -19,9 +19,9 @@ const subjects = [
 
 const GradeDistribution = () => {
   const [selectedSubject, setSelectedSubject] = useState(subjects[0].value)
-  const [data, setData] = useState([])
+  const [data, setData] = useState<any[]>([])
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchDistribution = async (subject: string) => {
